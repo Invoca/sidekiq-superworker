@@ -21,7 +21,7 @@ jobs:
       uses: actions/checkout@v2
     - name: Get Changelog Entry
       id: changelog_reader
-      uses: mindsers/changelog-reader-action@v1
+      uses: mindsers/changelog-reader-action@6624a194a4cad18ad1016631b792753745b0afb5 # v1
       with:
         version: ${{ steps.tag_name.outputs.current_version }}
         path: ./CHANGELOG.md
@@ -43,7 +43,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
       with:
         ruby-version: "3.0"
     - name: Install yard
@@ -51,7 +51,7 @@ jobs:
     - name: Generate Documentation
       run: yard doc --output-dir doc
     - name: Deploy
-      uses: peaceiris/actions-gh-pages@v3
+      uses: peaceiris/actions-gh-pages@373f7f263a76c20808c831209c920827a82a2847 # v3
       with:
         personal_token: ${{ secrets.GEM_RELEASE_GIT_TOKEN }}
         external_repository: invoca/internal-docs
